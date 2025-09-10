@@ -1,0 +1,31 @@
+<div *ngIf="role === 'Admin'; else notAllowed" class="form-container">
+  <h2>تعديل حقل الألغام</h2>
+
+  <form [formGroup]="editForm" (ngSubmit)="onSubmit()">
+    <div>
+      <label>الاسم</label>
+      <input type="text" formControlName="name" />
+    </div>
+    <div>
+      <label>الوصف</label>
+      <input type="text" formControlName="description" />
+    </div>
+    <div>
+      <label>Latitude</label>
+      <input type="number" formControlName="latitude" />
+    </div>
+    <div>
+      <label>Longitude</label>
+      <input type="number" formControlName="longitude" />
+    </div>
+    <div>
+      <label>Image URL</label>
+      <input type="text" formControlName="imageUrl" />
+    </div>
+    <button type="submit" [disabled]="editForm.invalid">حفظ التعديلات</button>
+  </form>
+</div>
+
+<ng-template #notAllowed>
+  <p>❌ ليس لديك صلاحية تعديل الحقول</p>
+</ng-template>

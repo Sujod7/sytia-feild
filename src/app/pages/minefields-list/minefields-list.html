@@ -1,0 +1,12 @@
+<button (click)="goToAdd()">إضافة حقل جديد</button>
+
+<table>
+  <tr *ngFor="let m of minefields">
+    <td>{{ m.name }}</td>
+    <td>{{ m.latitude }}, {{ m.longitude }}</td>
+    <td>
+      <button *ngIf="isAdmin" (click)="edit(m.id)">تعديل</button>
+      <button *ngIf="isAdmin" (click)="delete(m.id)">حذف</button>
+    </td>
+  </tr>
+</table>
